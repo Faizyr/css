@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Munaza!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&family=Gamja+Flower&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: rgb(228, 13, 49);
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    /* CONFETTI CANVAS */
+    #confettiCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+    }
+
+    /* FLOWER BACKGROUND */
+    .flowers {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 8vw; /* responsive font size */
+        opacity: 0.40;
+    }
+
+    /* Heading */
+    .heading {
+        font-family: 'Delius Swash Caps', cursive;
+        font-size: 8vw;
+        margin: 50px 20px 0 20px;
+    }
+
+    /* Paragraph */
+    .para {
+        font-size: 4vw;
+        font-family: 'Gamja Flower', cursive;
+        line-height: 1.6;
+        max-width: 90%;
+        margin: 40px auto;
+    }
+
+    /* Footer / end space */
+    .end-space {
+        height: 80px;
+        font-family: 'Dancing Script', cursive;
+        color: pink;
+        font-size: 6vw;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Responsive adjustments */
+    @media screen and (min-width: 768px) {
+        .heading { font-size: 55px; }
+        .para { font-size: 28px; max-width: 900px; }
+        .end-space { font-size: 32px; }
+        .flower { font-size: 45px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- SCATTERED FLOWERS -->
+<div class="flowers">
+    <span class="flower" style="top:5%; left:8%;">💐</span>
+    <span class="flower" style="top:12%; left:55%;">🌸</span>
+    <span class="flower" style="top:20%; left:80%;">🌷</span>
+    <span class="flower" style="top:30%; left:25%;">🌺</span>
+    <span class="flower" style="top:40%; left:65%;">🌼</span>
+    <span class="flower" style="top:50%; left:10%;">🌹</span>
+    <span class="flower" style="top:60%; left:45%;">💐</span>
+    <span class="flower" style="top:70%; left:75%;">🌸</span>
+    <span class="flower" style="top:80%; left:20%;">🌷</span>
+    <span class="flower" style="top:90%; left:55%;">🌺</span>
+</div>
+
+<!-- Heading -->
+<h1 class="heading">
+    HAPPY BIRTHDAYYYYYY!!!! 💗💗🎂<br>
+    HAPPY 16 YEAR OLD!! AWHH
+</h1>
+
+<!-- Paragraph -->
+<p class="para">
+   On 2010, Feb 13, a beautiful girl named Munaza was born. The name "Munaza" directly means pure or cleanliness, which makes sense hehehehe. I just wanna say that you are such a great friend even tho we have been friends for approximately 2 month only, I feel like we have been friends for a year. Do you know why? It’s simply because the quality was good. I felt comfort with you that I wouldn’t feel with another person even if we knew each other for a year. So yeah, thank youuu for being my lovely bestie :DD. I love whenever i ragebait u lol u sound so cute when mad hehe, and ur also soooo smart and prettyy hehhe those combo is rare btw.. and u have them effortlessly :DD m proud of u smmmmmm. I also wanna tell that I hope you do your best effort and try in your upcoming SSC exam. It’s a very critical point in your life and I hope you overcome it properly :DD. I believe in you hehehehe, I know you can do it :D. I really love it when we text and call and ragebaiting you 🙏😭. I also love it when we play Roblox even tho I do most work and you stay there looking at me 🥀. Meeting you was the best thing and I can’t be more thankful and grateful that that day I went to Roblox and played that game. Such a coincidence… almost as if it’s written on both of our destiny!! :D. Anyways, thank you so much for everything and I hope we see each other grow and still be good friends with each other in the future foreverrrrrrrrrrr :D! I hope you have a good birthday today heheh, take care of yourself, I LOVE YOUUUU BESTIEEEE🌺
+</p>
+
+<div class="end-space">Made by Faizur!</div>
+
+<!-- Audio -->
+<audio id="birthdayAudio">
+    <source src="Apocalypse - Cigarettes After Sex.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Confetti
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettis = [];
+    for (let i = 0; i < 150; i++) {
+        confettis.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 4,
+            d: Math.random() * 20 + 10,
+            color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+            tilt: Math.random() * 10 - 10
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettis.forEach(c => {
+            ctx.beginPath();
+            ctx.moveTo(c.x + c.tilt, c.y);
+            ctx.lineTo(c.x + c.tilt + c.r / 2, c.y + c.r);
+            ctx.strokeStyle = c.color;
+            ctx.lineWidth = c.r / 2;
+            ctx.stroke();
+            c.y += 2;
+            c.tilt += 0.1;
+            if (c.y > canvas.height) c.y = -10;
+        });
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    // Make canvas responsive on resize
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    // Audio autoplay (may show browser prompt)
+    window.addEventListener('load', () => {
+        const audio = document.getElementById('birthdayAudio');
+        audio.volume = 0.3;
+        audio.play().catch(e => {
+            console.log("Autoplay blocked by browser. User will see system prompt.");
+        });
+    });
+</script>
+
+</body>
+</html>
